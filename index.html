@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TaskFlow - Organisez vos tâches simplement.">
+  <title>TaskFlow | Organisez votre journée</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="TaskFlow accueil"><span class="brand-icon">✓</span> TaskFlow</a>
+      <span class="today" id="today"></span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">VOTRE ESPACE PERSONNEL</p>
+      <h1>Faites avancer<br><span>vos projets.</span></h1>
+      <p class="subtitle">Une petite étape à la fois. Organisez vos tâches et gardez le cap.</p>
+    </section>
+
+    <section class="task-panel" aria-label="Gestion des tâches">
+      <form id="task-form" class="task-form">
+        <label class="sr-only" for="task-input">Nouvelle tâche</label>
+        <input id="task-input" type="text" placeholder="Ajouter une nouvelle tâche..." maxlength="100" autocomplete="off" required>
+        <button type="submit">Ajouter <span aria-hidden="true">＋</span></button>
+      </form>
+
+      <div class="summary">
+        <div><span class="summary-number" id="remaining-count">0</span><span class="summary-label">à faire</span></div>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+        <span class="summary-note" id="progress-note">Commençons !</span>
+      </div>
+
+      <div class="list-heading">
+        <h2>Mes tâches</h2>
+        <div class="filters" role="group" aria-label="Filtrer les tâches">
+          <button class="filter active" data-filter="all" type="button">Toutes</button>
+          <button class="filter" data-filter="active" type="button">En cours</button>
+          <button class="filter" data-filter="completed" type="button">Terminées</button>
+        </div>
+      </div>
+
+      <ul id="task-list" class="task-list"></ul>
+      <p id="empty-state" class="empty-state">Aucune tâche ici pour le moment. Ajoutez-en une !</p>
+      <footer class="panel-footer">
+        <span id="total-count">0 tâche</span>
+        <button id="clear-completed" class="clear-button" type="button">Effacer les tâches terminées</button>
+      </footer>
+    </section>
+    <p class="page-footer">Conçu pour vous aider à vous concentrer. <span>✦</span></p>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
